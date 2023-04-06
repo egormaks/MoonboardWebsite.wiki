@@ -1,8 +1,9 @@
 ```sql
 CREATE TABLE moonboard_routes (
+    id SERIAL PRIMARY KEY,
     name text,
     grade text,
-    board_angle text,
+    board_angle integer,
     moonboard_year integer,
     setter text,
     start_holds text[],
@@ -13,12 +14,12 @@ CREATE TABLE moonboard_routes (
 );
 
 CREATE TABLE user_completed_problems (
-    user_id INTEGER REFERENCES users(user_id),
-    route_id INTEGER REFERENCES moonboard_routes(route_id),
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER REFERENCES users(id),
+    route_id INTEGER REFERENCES moonboard_routes(id),
     completed_on TIMESTAMP,
     video_url VARCHAR,
-    user_grade INTEGER,
-    PRIMARY KEY (user_id, route_id)
+    user_grade INTEGER
 );
 
 CREATE TABLE user_lists (
@@ -34,8 +35,8 @@ CREATE TABLE user_list_routes (
 );
 
 CREATE TABLE users (
-    id uuid PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     auth0_id text UNIQUE,
     email text,
-    name text,
+    name text
 );
