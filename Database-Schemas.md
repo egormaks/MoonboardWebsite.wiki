@@ -16,7 +16,7 @@ CREATE TABLE user_completed_problems (
     user_id INTEGER REFERENCES users(user_id),
     route_id INTEGER REFERENCES moonboard_routes(route_id),
     completed_on TIMESTAMP,
-    video_url TEXT,
+    video_url VARCHAR,
     user_grade INTEGER,
     PRIMARY KEY (user_id, route_id)
 );
