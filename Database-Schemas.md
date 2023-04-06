@@ -32,3 +32,10 @@ CREATE TABLE user_list_routes (
     moonboard_route_id integer REFERENCES moonboard_routes(id),
     PRIMARY KEY (user_list_id, moonboard_route_id)
 );
+
+CREATE TABLE users (
+    id uuid PRIMARY KEY,
+    auth0_id text UNIQUE,
+    email text,
+    name text,
+);
