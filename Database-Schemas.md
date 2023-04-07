@@ -1,16 +1,16 @@
 ```sql
 CREATE TABLE moonboard_routes (
     id SERIAL PRIMARY KEY,
-    name text,
-    grade text,
-    board_angle integer,
-    moonboard_year integer,
-    setter text,
-    start_holds text[],
-    middle_holds text[],
-    end_holds text[],
-    rules text,
-    is_benchmark boolean
+    name TEXT,
+    grade TEXT,
+    board_angle INTEGER,
+    moonboard_year INTEGER,
+    setter TEXT,
+    start_holds TEXT[],
+    middle_holds TEXT[],
+    end_holds TEXT[],
+    rules TEXT,
+    is_benchmark BOOLEAN
 );
 
 CREATE TABLE user_completed_problems (
@@ -19,7 +19,7 @@ CREATE TABLE user_completed_problems (
     route_id INTEGER REFERENCES moonboard_routes(id),
     completed_on TIMESTAMP,
     video_url VARCHAR,
-    user_grade INTEGER
+    user_grade TEXT
 );
 
 CREATE TABLE user_lists (
